@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pages: Reading Log – Track Your Books</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #000;
+      background-color: #fff;
+    }
+
+    header {
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .hero {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #007AFF;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1em;
+      transition: opacity 0.2s;
+    }
+
+    .cta-button:hover {
+      opacity: 0.85;
+    }
+
+    .features {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 40px;
+      color: #000;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      padding: 30px;
+      border: 1px solid #f0f0f0;
+      border-radius: 12px;
+      text-align: center;
+      background-color: #fafafa;
+    }
+
+    .feature-icon {
+      font-size: 3em;
+      margin-bottom: 15px;
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      background-color: #007AFF;
+      border-radius: 12px;
+    }
+
+    .feature-icon svg {
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.3em;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .feature-card p {
+      color: #666;
+      font-size: 0.95em;
+    }
+
+    .pricing {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 40px 20px;
+      background-color: #f9f9f9;
+      border-radius: 12px;
+    }
+
+    .pricing h2 {
+      text-align: center;
+      font-size: 1.8em;
+      margin-bottom: 40px;
+      color: #000;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .pricing-card {
+      padding: 30px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .pricing-card.featured {
+      border-color: #007AFF;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.1);
+    }
+
+    .pricing-card h3 {
+      font-size: 1.4em;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .pricing-card .price {
+      font-size: 2.5em;
+      font-weight: 700;
+      color: #007AFF;
+      margin: 15px 0;
+    }
+
+    .pricing-card .price .currency {
+      font-size: 0.5em;
+      position: relative;
+      top: -0.5em;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin: 25px 0;
+      text-align: left;
+    }
+
+    .pricing-card li {
+      padding: 8px 0;
+      color: #666;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .pricing-card li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-card li::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      background-color: #007AFF;
+      border-radius: 3px;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    footer {
+      max-width: 1000px;
+      margin: 80px auto 0;
+      padding: 40px 20px;
+      border-top: 1px solid #f0f0f0;
+      text-align: center;
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    footer a {
+      color: #007AFF;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer p {
+      margin: 10px 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.8em;
+      }
+
+      .hero p {
+        font-size: 1em;
+      }
+
+      .features h2,
+      .pricing h2 {
+        font-size: 1.5em;
+      }
+
+      .pricing-card .price {
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <h1>Pages</h1>
+    <p>Log books, track your year</p>
+    <a href="https://apps.apple.com/app/pages-reading-log/id6781684012" class="cta-button">Get on App Store</a>
+  </div>
+</header>
+
+<section class="features">
+  <h2>What You Get</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="white">
+          <path d="M12 2c5.52 0 10 3.13 10 7v6c0 3.87-4.48 7-10 7S2 18.87 2 15V9c0-3.87 4.48-7 10-7m0 2c-4.42 0-8 2.69-8 6v6c0 3.31 3.58 6 8 6s8-2.69 8-6V9c0-3.31-3.58-6-8-6m0 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m-4 8h8v2h-8z"/>
+        </svg>
+      </div>
+      <h3>Contribution Grid</h3>
+      <p>See your reading days in a stunning GitHub-style 52-week grid</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="white">
+          <path d="M13 2h-2v7H4v2h7v7h2v-7h7v-2h-7V2zm-1 10H6v-2h6v2z"/>
+        </svg>
+      </div>
+      <h3>Daily Streaks</h3>
+      <p>Build your reading habit and track current and longest streaks</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="white">
+          <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+        </svg>
+      </div>
+      <h3>Year Card</h3>
+      <p>Generate a shareable annual reading summary with your top books</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="white">
+          <path d="M11 15h2v2h-2v-2zm0-8h2v6h-2V7zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+        </svg>
+      </div>
+      <h3>Smart Sorting</h3>
+      <p>Organize your library by date, title, author, rating, or page count</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="white">
+          <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+      </div>
+      <h3>Your Data, Your iCloud</h3>
+      <p>100% on-device and synced to your own iCloud. No ads, no tracking.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="white">
+          <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+        </svg>
+      </div>
+      <h3>Always Available</h3>
+      <p>Works fully offline. Sign in once with Apple and sync across devices.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <h2>Free + Pro</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>Free</h3>
+      <div class="price"><span class="currency">$</span>0</div>
+      <ul>
+        <li>Unlimited book logging</li>
+        <li>52-week reading grid</li>
+        <li>Daily streaks</li>
+        <li>Sortable book list</li>
+        <li>This year's reading card</li>
+        <li>5 grid color themes</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card featured">
+      <h3>Pages Pro</h3>
+      <div class="price"><span class="currency">$</span>0.99</div>
+      <p style="color: #666; font-size: 0.9em; margin-bottom: 15px;">One-time purchase</p>
+      <ul>
+        <li>Genre, author, rating filters</li>
+        <li>Custom grid palettes</li>
+        <li>Multi-year archive</li>
+        <li>Shareable year-end card</li>
+        <li>Export reading stats</li>
+        <li>Everything in Free</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Pages: Reading Log is built with native SwiftUI and Apple's ecosystem.</p>
+  <p>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="mailto:s0533495227@gmail.com">Contact</a>
+  </p>
+  <p style="margin-top: 20px; color: #999;">Copyright 2026. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
